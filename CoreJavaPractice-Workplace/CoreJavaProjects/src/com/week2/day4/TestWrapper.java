@@ -32,7 +32,7 @@ public class TestWrapper {
 		System.out.println(b);
 		
 		int[] arr = new int[3];
-		arr.length
+		arr.length;
 	}
 
 }
