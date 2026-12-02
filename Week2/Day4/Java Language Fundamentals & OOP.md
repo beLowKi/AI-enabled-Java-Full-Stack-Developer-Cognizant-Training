@@ -11,7 +11,7 @@
 - Robust (effective memory management)
 	- Automatically allocates memory as needed
 	- Garbage collection of memory that's no longer in use
-- [[Multi-Threading]]
+- [[Week2/Day4/Multi-Threading]]
 - Distributed
 	- Program files/functionality can be split across multiple machines
 	- The gaps can be bridged by API use over HTTP(S), for example

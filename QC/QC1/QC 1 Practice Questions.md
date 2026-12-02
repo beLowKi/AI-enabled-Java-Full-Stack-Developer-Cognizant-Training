@@ -1,4 +1,6 @@
-# Predicted Interview Questions
+
+These are not the actual questions because we weren't told beforehand. Below are AI-generated questions based on the expected topics and curriculum.
+
 ## AI
 ### 1. What is Artificial Intelligence?
 ### 2. What is the difference between AI, machine learning, deep learning, and generative AI?
