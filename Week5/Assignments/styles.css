@@ -1,0 +1,199 @@
+/* 
+AI-generated stylesheet 
+
+Prompt used:
+
+Generate a dark mode stylesheet for emp_registration.html. 
+Ensure that all text and buttons are still legible even with a 
+dark background. Output to styles.css. Do not change any other files.
+
+*/
+:root {
+    color-scheme: dark;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #e8edf5;
+    background: #10141c;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem clamp(1rem, 4vw, 2.5rem);
+    background: #10141c;
+    color: #e8edf5;
+    line-height: 1.6;
+}
+
+h1 {
+    margin: 0 0 0.35rem;
+    color: #f4f7fc;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+}
+
+body > p {
+    margin: 0 0 1.5rem;
+    color: #b8c2d2;
+}
+
+fieldset {
+    min-width: 0;
+    margin: 0 0 1.25rem;
+    padding: 1rem 1.25rem 1.25rem;
+    border: 1px solid #3b4658;
+    border-radius: 0.75rem;
+    background: #171d28;
+}
+
+legend {
+    padding: 0 0.5rem;
+    color: #a9c7ff;
+    font-weight: 700;
+}
+
+form p {
+    margin: 1rem 0 0.3rem;
+}
+
+label,
+small {
+    color: #d7deea;
+}
+
+small {
+    display: inline-block;
+    margin-top: 0.2rem;
+    color: #aeb9ca;
+}
+
+input:not([type="radio"]):not([type="checkbox"]):not([type="range"]):not([type="color"]):not([type="file"]),
+textarea,
+select {
+    width: min(100%, 32rem);
+    min-height: 2.7rem;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid #536176;
+    border-radius: 0.4rem;
+    background: #0e131b;
+    color: #f1f5fb;
+    font: inherit;
+}
+
+textarea {
+    min-height: 7rem;
+    resize: vertical;
+}
+
+select,
+option {
+    background-color: #0e131b;
+    color: #f1f5fb;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #a0adbf;
+    opacity: 1;
+}
+
+input[type="file"] {
+    max-width: 100%;
+    color: #d7deea;
+}
+
+input[type="file"]::file-selector-button {
+    margin-right: 0.7rem;
+    padding: 0.5rem 0.8rem;
+    border: 1px solid #65758d;
+    border-radius: 0.4rem;
+    background: #263248;
+    color: #f1f5fb;
+    font: inherit;
+    cursor: pointer;
+}
+
+input[type="radio"],
+input[type="checkbox"],
+input[type="range"] {
+    accent-color: #7aa7ff;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    width: 1rem;
+    height: 1rem;
+    vertical-align: middle;
+}
+
+input[type="color"] {
+    width: 3.5rem;
+    height: 2.5rem;
+    padding: 0.2rem;
+    border: 1px solid #536176;
+    border-radius: 0.4rem;
+    background: #0e131b;
+    cursor: pointer;
+}
+
+input[type="range"] {
+    width: min(100%, 20rem);
+    vertical-align: middle;
+}
+
+button {
+    min-height: 2.75rem;
+    margin: 0 0.6rem 0.5rem 0;
+    padding: 0.65rem 1.1rem;
+    border: 1px solid #74839b;
+    border-radius: 0.45rem;
+    background: #263248;
+    color: #f7f9fd;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+button[type="submit"] {
+    border-color: #7aa7ff;
+    background: #2857a5;
+}
+
+button:hover {
+    background: #35445c;
+}
+
+button[type="submit"]:hover {
+    background: #3470cb;
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+:focus-visible {
+    outline: 3px solid #a9c7ff;
+    outline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+    body {
+        padding: 1.25rem 1rem;
+    }
+
+    fieldset {
+        padding: 0.85rem;
+    }
+
+    #skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 0.75rem;
+        align-items: center;
+    }
+}
