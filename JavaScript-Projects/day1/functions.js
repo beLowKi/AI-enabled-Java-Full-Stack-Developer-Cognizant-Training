@@ -1,3 +1,5 @@
+"use strict";
+
 function myFunc(a, b) {
     return a / b;
 }
@@ -25,4 +27,7 @@ let tempC = toCelsius(tempFahr);
 console.log(`${tempFahr} Fahrenheit celsius is ${tempC}`);
 
 console.log(`\nPrinting function: ${toCelsius}`);
+
+
+
 
