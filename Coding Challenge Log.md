@@ -1,5 +1,6 @@
 
-| Date       | Title                | DIfficulty | Site       | URL                                                                                                         |
-| ---------- | -------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------------------------------- |
-| 2026-12-07 | 1114. Print in Order | Easy       | LeetCode   | [link](https://leetcode.com/problems/print-in-order/description/?envType=problem-list-v2&envId=concurrency) |
-| 2026-12-08 | Java Comparator      | Medium     | HackerRank | [link](https://www.hackerrank.com/challenges/java-comparator/problem?isFullScreen=true)                     |
+| Date       | Title                        | DIfficulty | Site       | URL                                                                                                         |
+| ---------- | ---------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------------------------------- |
+| 2026-12-07 | 1114. Print in Order         | Easy       | LeetCode   | [link](https://leetcode.com/problems/print-in-order/description/?envType=problem-list-v2&envId=concurrency) |
+| 2026-12-08 | Java Comparator              | Medium     | HackerRank | [link](https://www.hackerrank.com/challenges/java-comparator/problem?isFullScreen=true)                     |
+| 2026-12-09 | Reverse a doubly linked list | Easy       | HackerRank | [link](https://www.hackerrank.com/challenges/reverse-a-doubly-linked-list/problem?isFullScreen=true)        |
