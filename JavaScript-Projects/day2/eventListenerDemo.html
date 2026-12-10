@@ -1,0 +1,80 @@
+<!doctype html>
+
+<html>
+  <head>
+    <title>Login Form - Event Listener Demo</title>
+  </head>
+
+  <body style="background: rgb(10, 10, 10); color: white;">
+    <h2>Login Form</h2>
+
+    <form id="loginForm">
+      <label>Username:</label>
+
+      <input type="text" id="username" placeholder="Enter username" />
+
+      <br /><br />
+
+      <label>Password:</label>
+
+      <input type="password" id="password" placeholder="Enter password" />
+
+      <br /><br />
+
+      <button type="submit">Login</button>
+
+      <button type="reset">Reset</button>
+    </form>
+
+    <p id="message">Please enter your login details.</p>
+
+    <script>
+
+        let loginFormEl = document.getElementById("loginForm");
+        let usernameEl = document.getElementById("username");
+        let passwdEl = document.getElementById("password");
+
+        // Adding "submit" event listener to login form
+        loginFormEl.addEventListener("submit", (event) => {
+            // Prevent the default form submission (POST request)
+            event.preventDefault();
+
+            let msgEl = document.getElementById("message");
+            
+            if ( usernameEl.value === "admin" && passwdEl.value === "passwd" ) {
+                msgEl.innerHTML = `Login Successful; Welcome ${usernameEl.value}!`;
+                
+            } else {
+                msgEl.innerHTML = `Invalid username and/or password`;
+            }
+        });
+
+        // Adding listener on username element for 
+        // the event "input" to display entered username.
+        // Shows the message in the message element.
+        usernameEl.addEventListener("input", (event) => {
+            let msgEl = document.getElementById("message");
+
+            // This updates to last input character
+            // because each "input" event is just for the newest change
+            // if ( event.data === null ) {
+            //     msgEl.innerHTML = `Last typed character was a backspace!`;
+            // } else {
+            //     msgEl.innerHTML = `Last typed character was ${event.data}`;
+            // }
+
+            // Sets message to full username
+            msgEl.innerHTML = `Username is ${usernameEl.value}`;
+        });
+
+        // Adds event listener to show the password length on "keyup" event
+        passwdEl.addEventListener("keyup", (event) => {
+
+            let msgEl = document.getElementById("message");
+            msgEl.innerHTML = `Password is ${passwdEl.value.length} characters long.`;
+            
+        });
+        
+    </script>
+  </body>
+</html>

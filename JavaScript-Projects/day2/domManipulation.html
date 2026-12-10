@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body style="background: rgb(36, 36, 36); color: white">
+    <div id="main">
+      <h1 id="title">Hello World!</h1>
+      <p id="hint">This is a simple paragraph.</p>
+    </div>
+
+    <button
+      style="background: purple; color: white"
+      type="button"
+      onclick="insertElement()"
+    >
+      Insert Element
+    </button>
+    <button
+      style="background: purple; color: white"
+      type="button"
+      onclick="getElement()"
+    >
+      Get Element
+    </button>
+    <button
+      style="background: purple; color: white"
+      type="button"
+      onclick="setElement()"
+    >
+      Set Element
+    </button>
+    <button
+      style="background: purple; color: white"
+      type="button"
+      onclick="deleteElement()"
+    >
+      Delete Element
+    </button>
+
+    <script>
+      
+      // Inserts a new element to the DOM
+      function insertElement() {
+        // Creating new <div>
+        let newDiv = document.createElement("div");
+
+        // Creating text node to append to div
+        let newContent = document.createTextNode("Hello, how are you?");
+
+        // Add the text node to the new div
+        newDiv.appendChild(newContent);
+
+        // Getting current "main" div to append newDiv
+        let currDiv = document.getElementById("main");
+        // document.body.appendChild(newDiv);
+        currDiv.appendChild(newDiv);
+      }
+
+      // Gets elements from the DOM
+      function getElement() {
+        let mainDiv = document.getElementById("main");
+        let content = mainDiv.innerHTML;
+        let text = mainDiv.textContent;
+        console.log(`Inner HTML: ${content}`);
+        console.log(`Text Content: ${text}`);
+
+        alert(content);
+        alert(text);
+      }
+      
+      // Updates a DOM element
+      function setElement() {
+        let mainDiv = document.getElementById("main");
+
+        // Overrides all contents
+        // mainDiv.innerHTML = "<p>Fine, thank you</p>";
+
+        // Inserts new HTML after innerHTML
+        mainDiv.insertAdjacentHTML("beforebegin", "<p>Fine, thank you</p>");
+
+        // Updates just the <p> tag's contents
+        // let pEl = document.getElementById("hint");
+        // pEl.textContent = "Fine, thank you";
+      }
+
+      // Deletes a DOM element
+      function deleteElement() {
+        let pEl = document.getElementById("hint").remove();
+      }
+    </script>
+  </body>
+</html>
