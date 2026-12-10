@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TODO App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body> 
+    
+    <h1>TODO App</h1>
+
+    <ul id="todo-list">
+        <!-- Each TODO item goes in here as <li> -->
+    </ul>
+    
+    <li>
+        <textarea id="new-task-input" rows="2" cols="50"></textarea>
+    </li>
+
+    <br>
+    
+    <button id="add-task-btn" onclick="onAddTaskClicked()">Add Task</button>
+       
+    <script>
+
+        const maxTaskLength = 100;
+        const taskListEl = document.getElementById("todo-list");
+
+
+        // Returns whether the given content is valid
+        // task text. Currently, just enforces a character limit
+        function isValidTask(textContent) {
+            return textContent.length <= maxTaskLength;
+        }
+
+
+        // Creates and returns a  new <li> element for the tasks list
+        function createTaskEl(content) {
+
+            // Creating new <li> element
+            const liEl = document.createElement("li");
+            liEl.classList.add("task");
+            
+            // Adding task text
+            const textEl = document.createElement("p");
+            textEl.textContent = content;
+            liEl.appendChild(textEl);
+            
+            // Span element containing delete button and completed flag
+            const spanEl = document.createElement("span");
+            
+            // Adding "completed" flag
+            const complCheckbox = document.createElement('input');
+            complCheckbox.type = 'checkbox';
+            spanEl.appendChild(complCheckbox)
+            
+            // "completed" flag label
+            const complLabel = document.createElement("label");
+            complLabel.textContent = "Completed";
+            spanEl.appendChild(complLabel);
+            
+            // Adding delete button
+            const deleteBtn = document.createElement("button");
+            deleteBtn.appendChild(document.createTextNode("Delete"));
+            deleteBtn.addEventListener("click", (event) => {
+                liEl.remove();
+            });
+
+            spanEl.appendChild(deleteBtn);
+            liEl.appendChild(spanEl);
+
+            return liEl;
+        }
+        
+        
+        // "onclick" listener for "Add Task" button
+        function onAddTaskClicked() {
+            
+            // Getting contents of input element
+            const newTaskInputEl = document.getElementById("new-task-input");
+            const content = newTaskInputEl.value;
+            if (!isValidTask(content)) {
+                alert(`Invalid task; max length is ${maxTaskLength} characters`);
+                return;
+            }
+            
+            // Creates a new <li> element representing the new task
+            const taskEl = createTaskEl(content);
+            taskListEl.appendChild(taskEl);
+
+            // Clearing text input
+            newTaskInputEl.value = "";
+        }
+        
+    </script>
+</body>
+</html>

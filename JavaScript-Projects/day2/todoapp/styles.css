@@ -1,0 +1,18 @@
+body {
+    background: rgb(30, 30, 30);
+    color: white;
+}
+
+.task {
+    padding: 10px;
+    background: rgb(56, 56, 56);
+    border-color: rgb(83, 83, 83);
+    border-width: 2px;
+    border-style: solid;
+}
+
+.task > span > * {
+    padding: 5px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
