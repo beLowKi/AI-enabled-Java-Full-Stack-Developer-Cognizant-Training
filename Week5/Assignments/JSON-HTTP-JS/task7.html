@@ -1,0 +1,68 @@
+<!-- Fetch with Error Handling -->
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Fetch with Error Handling</title>
+	</head>
+	<body style="background: rgb(40, 40, 40); color: white;">
+		<h1>Fetch with Error Handling</h1>
+
+		<form id="id-form">
+			<span>
+				<label for="id-input">Enter ID: </label>
+				<input id="id-input" type="number" />
+				<input type="submit" />
+			</span>
+		</form>
+
+		<hr />
+
+		<div id="result" style="white-space: pre;"></div>
+
+		<script>
+			const baseUrl = "https://jsonplaceholder.typicode.com/posts/";
+			const idFormEl = document.getElementById("id-form");
+            const idInputEl = document.getElementById("id-input");
+            const resultsEl = document.getElementById("result");
+            
+			function getPost(id) {
+
+                resultsEl.textContent = "Loading...";
+                
+                fetch(baseUrl + encodeURI(id))
+
+                    // Handling initial request; throwing Error on 400
+                    // Fetch doesn't handle this on its own because
+                    // Response.status == 2xx doesn't mean the fetch Promise
+                    // was unsuccesful; a Response WAS received, it
+                    // just didn't do what the user/dev wanted it to.
+                    .then((res) => {
+                        if (!res.ok) {
+                            throw new Error("API returned 400");
+                        }
+
+                        return res.json();
+                    })
+
+                    // Displays post information
+                    .then((post) => {
+                        resultsEl.textContent = `${post.title}\n\n${post.body}`;
+                    }) 
+
+                    // Catches any errors
+                    .catch((err) => {
+                        resultsEl.textContent = "Post not found (404)";
+                        console.error(err.message);
+                    })
+            }
+
+            // Redirects form submission to calling 'getPost'
+			idFormEl.addEventListener("submit", (event) => {
+				event.preventDefault();
+                getPost(idInputEl.value);
+			});
+		</script>
+	</body>
+</html>

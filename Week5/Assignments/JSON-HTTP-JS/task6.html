@@ -1,0 +1,51 @@
+<!-- Fetch GET - User Directory -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetch GET - User Directory</title>
+</head>
+<body style="background: rgb(40, 40, 40); color: white;">
+    
+    <h1>Fetch Get - User Directory</h1>
+
+    <button onclick="loadUsers()">Load Users</button>
+
+    <hr>
+    
+    <div id="result" style="white-space: pre;"></div>
+    
+    <script>
+
+        const url = "https://jsonplaceholder.typicode.com/users";
+        const resultsEl = document.getElementById("result");
+        
+        // Loads user data from API into results display
+        function loadUsers() {
+
+            resultsEl.textContent = "Loading...";
+            
+            fetch(url)
+                .then((res) => res.json())
+                .then((data) => {
+                    let output = '';
+                    
+                    data.forEach((user) => {
+
+                        output += `
+ID: ${user.id}
+Name: ${user.name}
+Email: ${user.email}
+City: ${user.address.city}
+                        `;
+                    });
+
+                    resultsEl.textContent = output; 
+                })
+                .catch((err) => console.error(err.message));
+        }
+        
+    </script>
+</body>
+</html>

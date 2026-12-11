@@ -54,3 +54,6 @@ console.log(`Sorted copy: ${toSortedArr}`);
 
 let toReversedArr = randomArr.toReversed();
 console.log(`Reversed: ${toReversedArr}`);
+
+console.log(toReversedArr[0]);
+

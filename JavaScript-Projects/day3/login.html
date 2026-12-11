@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body style="background: rgb(40, 40, 40); color: white;">
+    <h2>Login Form</h2>
+
+    Username:
+
+    <input type="text" id="username" />
+
+    <br /><br />
+
+    Password:
+
+    <input type="password" id="password" />
+
+    <br /><br />
+
+    <button onclick="login()">Login</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+
+        
+        function login() {
+            
+            // Getting input elements' values
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+            
+            // Create JS object from form values
+            const user = { username, password };
+            
+            // Convert to JSON
+            const jsonData = JSON.stringify(user);
+            console.log(`Stringified form data: ${jsonData}`);
+            
+            // Parsing back to JS
+            const parsed = JSON.parse(jsonData);
+            console.log(`Parsed JS Object: ${parsed}`);
+            
+            // Validating login
+            document.getElementById("result").innerHTML = ( parsed.username === "admin" && parsed.password === "123" )
+                ? `Login successful! Welcome ${username}`
+                : 'Username and/or password incorrect';
+            
+        }
+        
+    </script>
+  </body>
+</html>

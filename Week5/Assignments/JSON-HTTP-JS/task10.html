@@ -1,0 +1,122 @@
+<!-- Parallel Requests With Promise.all - User Dashboard -->
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Parallel Requests With Promise.all - User Dashboard</title>
+	</head>
+	<body style="background: rgb(40, 40, 40); color: white">
+		<h1>Parallel Requests With Promise.all - User Dashboard</h1>
+
+		<form id="id-form">
+			<span>
+				<label for="id-input">Enter ID: </label>
+				<input id="id-input" type="number" min="1" max="10" />
+				<button type="submit">Show Dashboard</button>
+			</span>
+		</form>
+
+		<div id="results"></div>
+
+		<hr />
+
+		<script>
+			const baseUsersUrl = "https://jsonplaceholder.typicode.com/users/";
+			const basePostsUrl =
+				"https://jsonplaceholder.typicode.com/posts?userId=";
+			const baseTodosUrl =
+				"https://jsonplaceholder.typicode.com/todos?userId=";
+
+			const formEl = document.getElementById("id-form");
+			const idInputEl = document.getElementById("id-input");
+			const resultsEl = document.getElementById("results");
+
+			async function loadDashboardAll(userId) {
+				try {
+					const [userRes, postsRes, todosRes] = await Promise.all([
+						await fetch(baseUsersUrl + encodeURI(userId)),
+						await fetch(basePostsUrl + encodeURI(userId)),
+						await fetch(baseTodosUrl + encodeURI(userId)),
+					]);
+
+					return await Promise.all([
+						userRes.json(),
+						postsRes.json(),
+						todosRes.json(),
+					]);
+
+				} catch (error) {
+                    alert(error.message);
+                    throw error;
+                }
+			}
+
+			async function loadDashboardSeq(userId) {
+				
+                let res;
+                let user;
+                let posts;
+                let todos;
+
+                try {
+                    
+                    res = await fetch(baseUsersUrl + encodeURI(userId));
+                    user = await res.json();
+
+                    res = await fetch(basePostsUrl + encodeURI(userId));
+                    posts = await res.json();
+
+                    res = await fetch(baseTodosUrl + encodeURI(userId));
+                    todos = await res.json();
+                    
+                } catch (error) {
+                    alert(error.message);
+                }
+                
+                return [user, posts, todos];
+			}
+
+			async function showDashboard() {
+                // Beginning timer to track how long promises take
+                console.time("Promise Timer");
+
+                // avg time = ~80ms
+				const [user, posts, todos] = await loadDashboardAll(
+					idInputEl.value,
+				);
+
+                // avg time = ~300ms
+                // const [user, posts, todos] = await loadDashboardSeq(idInputEl.value);
+                
+                // Ending timer
+                console.timeEnd("Promise Timer");
+                
+				resultsEl.innerHTML = `
+                <h2>User</h2>
+                <p>
+                    Name: ${user.name}<br>
+                    Company: ${user.company.name}<br>
+                </p>
+                
+                <h3>Posts</h3>
+                <p>
+                    Number of Posts: ${posts.length}<br>
+                    First 3: [${posts.slice(0, 3).map((p) => `<br>&emsp;${p.title}`)}
+                    <br>]
+                </p>
+
+                <h3>TODOs</h3>
+                <p>
+                    ${todos.filter((t) => t.completed).length} of ${todos.length} Completed
+                </p>
+                `;
+			}
+
+			formEl.addEventListener("submit", (event) => {
+				event.preventDefault();
+				showDashboard();
+			});
+		</script>
+	</body>
+</html>

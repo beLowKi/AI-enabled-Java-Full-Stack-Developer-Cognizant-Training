@@ -1,0 +1,2 @@
+
+TS is a programming language that extends JavaScript with some new features--primarily, it adds a robust typing system. TS is always compiled back into JavaScript, so there's a lot of compatibility between the two.

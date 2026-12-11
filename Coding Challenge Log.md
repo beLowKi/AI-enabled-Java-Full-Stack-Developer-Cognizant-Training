@@ -5,3 +5,4 @@
 | 2026-12-08 | Java Comparator              | Medium     | HackerRank | [link](https://www.hackerrank.com/challenges/java-comparator/problem?isFullScreen=true)                     |
 | 2026-12-09 | Reverse a doubly linked list | Easy       | HackerRank | [link](https://www.hackerrank.com/challenges/reverse-a-doubly-linked-list/problem?isFullScreen=true)        |
 | 2026-12-10 | 2629. Function Composition   | Easy       | LeetCode   | [link](https://leetcode.com/problems/function-composition/description/)                                     |
+| 2026-12-10 | 2624. Snail Traversal        | Medium     | LeetCode   | [link](https://leetcode.com/problems/snail-traversal/description/)                                          |

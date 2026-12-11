@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body style="background: rgb(30, 30, 30); color: white;">
+    <h2>Fetch DEMO</h2>
+
+    <button onclick="getUsers()">Get Users</button>
+
+    <hr>
+    
+    <h3>Results</h3>
+    
+    <div id="results"></div>
+
+    <script>
+      const url = "https://jsonplaceholder.typicode.com/users";
+
+      function getUsers() {
+        // Fetch returns a Promise
+        fetch(url)
+
+            // Converts response to JSON
+            .then((res) => res.json())
+
+            // Next "then" receives previous' JSON
+            // and updates "results" content
+            .then((data) => {
+                let output = "";
+
+                // Formatting user objects to HTML display
+                data.forEach((user) => {
+                    output += 
+                    `<p>
+                        ID: ${user.id}<br><br>
+                        Name: ${user.name}<br>
+                        Email: ${user.email}<br>
+                        Phone: ${user.phone}<br>
+                        Website: ${user.website}<br>
+                        Address:<br>
+                            &emsp;Street: ${user.address.street}<br>
+                            &emsp;Suite: ${user.address.suite}<br>
+                            &emsp;City: ${user.address.city}<br>
+                            &emsp;ZipCode: ${user.address.zipcode}<br>
+                            &emsp;Geo:<br>
+                                &emsp;&emsp;Latitute: ${user.address.geo.lat}<br>
+                                &emsp;&emsp;Longitude: ${user.address.geo.lng}<br>
+                        Company:<br>
+                            &emsp;Name: ${user.company.name}<br>
+                            &emsp;CatchPhrase: ${user.company.catchPhrase}<br>
+                            &emsp;BS: ${user.company.bs}<br>
+                    </p><hr>`;
+                });
+
+                document.getElementById("results").innerHTML = output;
+            })
+            .catch((err) => {
+                console.error(`Error: ${err}`);
+            });
+      }
+    </script>
+  </body>
+</html>

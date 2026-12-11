@@ -1,0 +1,63 @@
+<!-- Rewrite with async / await -->
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Fetch with Error Handling</title>
+	</head>
+	<body style="background: rgb(40, 40, 40); color: white;">
+		<h1>Fetch with Error Handling (ASYNC EDITION)</h1>
+
+		<form id="id-form">
+			<span>
+				<label for="id-input">Enter ID: </label>
+				<input id="id-input" type="number" />
+				<input type="submit" />
+			</span>
+		</form>
+
+		<hr />
+
+		<div id="result" style="white-space: pre;"></div>
+
+		<script>
+			const baseUrl = "https://jsonplaceholder.typicode.com/posts/";
+			const idFormEl = document.getElementById("id-form");
+            const idInputEl = document.getElementById("id-input");
+            const resultsEl = document.getElementById("result");
+            
+			async function getPost(id) {
+                
+                try {
+                    resultsEl.textContent = "Loading...";
+                    
+                    // Handling initial request; throwing Error on 400
+                    // Fetch doesn't handle this on its own because
+                    // Response.status == 2xx doesn't mean the fetch Promise
+                    // was unsuccesful; a Response WAS received, it
+                    // just didn't do what the user/dev wanted it to.
+                    const res = await fetch(baseUrl + encodeURI(id));
+                    if (!res.ok) {
+                        throw new Error("API returned 400");
+                    }
+    
+                    // Displays post information
+                    const post = await res.json();
+                    resultsEl.textContent = `${post.title}\n\n${post.body}`;
+                    
+                } catch (error) {
+                    resultsEl.textContent = "Post not found (404)";
+                    console.error(err.message);
+                }
+                
+            }
+
+            // Redirects form submission to calling 'getPost'
+			idFormEl.addEventListener("submit", async (event) => {
+				event.preventDefault();
+                await getPost(idInputEl.value);
+			});
+		</script>
+	</body>
+</html>
