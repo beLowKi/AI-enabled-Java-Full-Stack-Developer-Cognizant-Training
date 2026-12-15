@@ -53,3 +53,23 @@ function getLongest<
 console.log(getLongest("Three", "Two"));
 console.log(getLongest("Hello, World", [1, 2, 3]));
 
+
+// Default generic type
+interface Container<T = string> {
+    value: T;
+}
+
+// Without a generic, defaults to string as  configured above
+const stringContainer: Container = {
+    value: "Hello, World!"
+};
+
+console.log(JSON.stringify(stringContainer, null, 2));
+
+
+// Can still specify a different generic
+const numberContainer: Container<number> = {
+    value: 123
+};
+
+console.log(JSON.stringify(numberContainer, null, 2));
