@@ -4,3 +4,6 @@
 [submodule "CoreJavaPractice-Workplace/BankingManagementSystem"]
 	path = CoreJavaPractice-Workplace/BankingManagementSystem
 	url = https://github.com/beLowKi/Revature-BankingManagementSystem.git
+[submodule "Project1"]
+	path = Project1
+	url = https://github.com/beLowKi/Revature-BankingManagementSystem.git
