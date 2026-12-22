@@ -7,3 +7,6 @@
 [submodule "Project1"]
 	path = Project1
 	url = https://github.com/beLowKi/Revature-BankingManagementSystem.git
+[submodule "Project2"]
+	path = Project2
+	url = https://github.com/beLowKi/Revature-FoodDeliverySystem.git
