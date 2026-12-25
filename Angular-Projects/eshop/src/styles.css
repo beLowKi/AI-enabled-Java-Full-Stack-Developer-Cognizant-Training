@@ -1,0 +1,16 @@
+* {
+    --background-color: rgb(50, 50, 50);
+    --primary-color: rgb(76, 0, 255);
+    --secondary-color: rgb(70, 70, 70);
+
+    /* background: var(--background-color); */
+}
+
+.wrapper {
+    min-width: 400px;
+    background-color: #fff;
+    padding: 20px 30px;
+    margin-top: 70px;
+    border-radius: 10px;
+    box-shadow: 10px 5px #6a6a6a;
+}

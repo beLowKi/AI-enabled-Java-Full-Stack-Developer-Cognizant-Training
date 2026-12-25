@@ -1,0 +1,33 @@
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 0;
+    border-bottom: 1px solid #bbb;
+}
+
+.cart-item img {
+    height: 70px;
+    object-fit: contain;
+}
+
+.cart-item-info {
+    flex: 1;
+}
+
+.cart-item-info h5 {
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.cart-item-info p {
+    margin: 0;
+}
+
+.cart-footer {
+    display: flex;
+    margin-top: 15px;
+    padding: 5px;
+    align-items: center;
+    justify-content: center;
+}

@@ -1,0 +1,39 @@
+<div
+  class="card overflow-hidden p-0 rounded-5 border-2 border-dark"
+  style="width: 15rem; height: 25rem"
+>
+  <div class="card-body p-0">
+    <div class="container-fluid p-2" style="height: 70%">
+      <div class="ratio ratio-4x3 h-100">
+        <img
+          [src]="product.image"
+          class="card-img-top object-fit-contain"
+          alt="{{ product.title }}"
+        />
+      </div>
+    </div>
+
+    <div
+      class="container-fluid p-3 d-flex flex-column bg-dark text-light align-items-center justify-content-center"
+      style="height: 30%"
+    >
+      <div class="row p-2 text-truncate fs-6">
+        <div class="col text-truncate" style="max-width: 250px">
+          {{ product.title | titlecase }}
+        </div>
+      </div>
+      <div class="container-fluid mt-auto">
+        <div class="row">
+          <div class="col">
+            <p>
+              {{ product.price | currency: 'USD' }}
+            </p>
+          </div>
+          <div class="col-6" style="font-size: 13px; color: rgb(30, 206, 255)">
+            <a [routerLink]="['/products', product.id]">-> View Details</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

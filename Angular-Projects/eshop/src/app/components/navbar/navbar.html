@@ -1,0 +1,29 @@
+<nav class="navigation-bar navbar bg-secondary" data-bs-theme="dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Eshop</a>
+
+    <ul class="navbar-nav p-2">
+      <li class="nav-item">
+        <a class="nav-link" [routerLink]="['']">Home</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" [routerLink]="['/products']">Products</a>
+      </li>
+
+      @if (auth.isLoggedIn()) {
+        <li class="nav-item">
+          <a type="button" class="btn btn-primary" [routerLink]="['/cart']">
+            Cart <span class="badge">[{{ cart.count() }}]</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <button class="btn btn-danger" (click)="auth.logout()">Logout</button>
+        </li>
+      } @else {
+        <li class="nav-item">
+          <a type="button" class="btn btn-primary" [routerLink]="['/login']">Login</a>
+        </li>
+      }
+    </ul>
+  </div>
+</nav>
