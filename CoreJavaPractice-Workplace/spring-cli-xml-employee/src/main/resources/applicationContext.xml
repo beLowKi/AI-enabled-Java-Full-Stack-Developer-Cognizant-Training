@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           https://www.springframework.org/schema/beans/spring-beans.xsd">
+	<bean id="address1" class="com.cts.Address">
+		<constructor-arg index="0" value="123 Main St" />
+		<constructor-arg index="1" value="Springfield" />
+		<constructor-arg index="2" value="IL" />
+		<constructor-arg index="3" value="62701" />
+	</bean>
+
+	<bean id="emp1" class="com.cts.beans.Employee">
+		<constructor-arg index="0" value="93" />
+		<constructor-arg index="1" value="John Johnson" />
+		<constructor-arg index="2" value="80000" />
+		<constructor-arg index="3" ref="address1" />
+	</bean>
+</beans>

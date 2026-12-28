@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           https://www.springframework.org/schema/beans/spring-beans.xsd">
+	
+	<bean id="emp1" class="com.cts.beans.Employee" scope="prototype">
+		<property name="id" value="1" />
+		<property name="name" value="John Johnson" />
+		<property name="salary" value="90000" />
+	</bean>
+	
+	<bean id="emp2" class="com.cts.beans.Employee" scope="singleton">
+		<property name="id" value="2" />
+		<property name="name" value="Sam Samson" />
+		<property name="salary" value="120000" />
+	</bean>
+	
+</beans>
