@@ -1,0 +1,20 @@
+package com.cts.service;
+
+import java.util.List;
+import java.util.Optional;
+
+import com.cts.entity.Product;
+
+public interface IProductService {
+
+    public Product createProduct(Product product);
+
+    public List<Product> getAllProducts();
+    
+    public Optional<Product> getProductById(int id);
+    
+    public void updateProduct(Product product);
+    
+    public void deleteProduct(int id);
+    
+}
